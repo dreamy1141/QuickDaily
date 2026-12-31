@@ -451,7 +451,7 @@ class NoteEditActivity : LocalizedComponentActivity() {
         val prefs = getSharedPreferences("QuickDaily", 0)
         noteAddAnchorIfMissing = prefs.getBoolean("add_anchor_if_missing", true)
         noteTimestampOrder = prefs.getString("timestamp_order", "above") ?: "above"
-        noteEnterToSave = prefs.getBoolean("enter_to_save", true)
+        noteEnterToSave = prefs.getBoolean("enter_to_save", false)
         noteTagAutocomplete = prefs.getBoolean("tag_autocomplete", true)
         noteWikilinkAutocomplete = prefs.getBoolean("wikilink_autocomplete", true)
         toolbarOrder = EditorToolbarPolicy.migrateOrder(
@@ -598,8 +598,8 @@ class NoteEditActivity : LocalizedComponentActivity() {
                             targetOptions = FloatingNoteTargetStore.options(this@NoteEditActivity, targetRelativePath)
                         },
                         onSave = ::saveEditor,
-                        onClose = { closeFloatingEditor(discard = true) },
-                        onTopAction = { if (fullScreen) saveEditor() else closeFloatingEditor(discard = true) },
+                        onClose = { closeFloatingEditor() },
+                        onTopAction = { if (fullScreen) saveEditor() else closeFloatingEditor() },
                         topActionText = getString(
                             if (fullScreen) R.string.qd_common_save else R.string.qd_common_close,
                         ),
@@ -1215,7 +1215,6 @@ class NoteEditActivity : LocalizedComponentActivity() {
 
     private fun closeFloatingEditor(
         openHomeAfterClose: Boolean = false,
-        discard: Boolean = false,
         fromBack: Boolean = false,
     ) {
         if (closingEditor || isFinishing || draftCloseJob?.isActive == true) return
@@ -1226,11 +1225,6 @@ class NoteEditActivity : LocalizedComponentActivity() {
         val animateToWidget = fromBack &&
             floatingSource == FloatingNoteSource.WIDGET &&
             sourceBounds != null
-        if (discard) {
-            FloatingNoteDraftStore.clear(this, targetRelativePath)
-            finishEditor(openHomeAfterClose, animateToWidget = animateToWidget)
-            return
-        }
         val hasContent = hasRealContent(noteText) || selectedImages.isNotEmpty() || pendingAttachments.isNotEmpty() || recorder != null
         BetaLogger.log("FloatingNote/Exit", "activity exit fromBack=$fromBack saveOnClose=${FloatingNoteEntryPolicy.shouldSaveOnClose(this)} hasContent=$hasContent")
         if (FloatingNoteEntryPolicy.shouldSaveOnClose(this) && hasContent) {

@@ -444,13 +444,8 @@ class FloatingNoteService : LocalizedLifecycleService() {
             keepDraftAndClose(reason, openHomeAfterClose)
             return
         }
-        if (FloatingNoteExitPolicy.shouldDiscard(reason)) {
-            FloatingNoteDraftStore.clear(this, state.targetRelativePath)
-            completeClose(reason, openHomeAfterClose)
-            return
-        }
         val saveOnClose = FloatingNoteEntryPolicy.shouldSaveOnClose(this)
-        if (!FloatingNoteExitPolicy.shouldSave(reason, saveOnClose, state.hasContent() || recorder != null)) {
+        if (!FloatingNoteExitPolicy.shouldSave(saveOnClose, state.hasContent() || recorder != null)) {
             keepDraftAndClose(reason, openHomeAfterClose)
             return
         }
@@ -791,7 +786,7 @@ class FloatingNoteService : LocalizedLifecycleService() {
         BetaLogger.log("FloatingNote/Window", "hide reason=$reason")
         recoveryDialog?.dismiss()
         recoveryDialog = null
-        stopRecording(keepAttachment = reason != "close")
+        stopRecording()
         persistWindowPosition()
         if (persistDraft) {
             FloatingNoteDraftStore.persistOrClear(this, state)

@@ -228,7 +228,7 @@ class FloatingNoteEditorState(context: Context) {
     val selectedImages = mutableStateListOf<Uri>()
     val pendingAttachments = mutableStateListOf<Uri>()
     val invalidAttachments = mutableStateListOf<Uri>()
-    var enterToSave by mutableStateOf(prefs.getBoolean("enter_to_save", true))
+    var enterToSave by mutableStateOf(prefs.getBoolean("enter_to_save", false))
     var returnToHomeAfterClose by mutableStateOf(false)
     var source by mutableStateOf(FloatingNoteSource.SIDEBAR)
     var rememberTarget by mutableStateOf(true)
@@ -285,8 +285,18 @@ object FloatingNoteDraftStore {
 
     fun loadInto(context: Context, state: FloatingNoteEditorState, request: FloatingNoteRequest) {
         val prefs = context.getSharedPreferences(FLOATING_NOTE_PREFS, Context.MODE_PRIVATE)
-        val targetKey = FloatingNoteDraftTargetPolicy.keyFor(context, request.targetRelativePath)
-        val stored = read(context, targetKey)
+        val rememberedTarget = if (request.rememberTarget) {
+            FloatingNoteTargetMemory.load(context, request.source)
+        } else {
+            null
+        }
+        var targetKey = FloatingNoteDraftTargetPolicy.keyFor(context, request.targetRelativePath)
+        var stored = read(context, targetKey)
+        // The pop-up reopens on the remembered page, so its draft must come from there too.
+        if (stored?.hasContent != true && request.targetRelativePath.isNullOrBlank() && rememberedTarget != null) {
+            targetKey = FloatingNoteDraftTargetPolicy.keyFor(context, rememberedTarget)
+            stored = read(context, targetKey)
+        }
         val persistedText = stored?.text.orEmpty()
         val persistedImages = stored?.images.orEmpty()
         val persistedAttachments = stored?.attachments.orEmpty()
@@ -314,11 +324,7 @@ object FloatingNoteDraftStore {
             hasPersistedDraft = hasPersistedDraft,
             persistedTargetPath = stored?.targetPath,
             requestTargetPath = request.targetRelativePath,
-            rememberedTargetPath = if (request.rememberTarget) {
-                FloatingNoteTargetMemory.load(context, request.source)
-            } else {
-                null
-            },
+            rememberedTargetPath = rememberedTarget,
             rememberTarget = request.rememberTarget,
         )
         state.displayTitle = FloatingNotePolicy.displayTitleForRequest(
@@ -327,7 +333,7 @@ object FloatingNoteDraftStore {
             requestedTitle = request.displayTitle,
             fallbackTitle = FloatingNoteTargetStore.titleFor(context, state.targetRelativePath),
         )
-        state.enterToSave = prefs.getBoolean("enter_to_save", true)
+        state.enterToSave = prefs.getBoolean("enter_to_save", false)
         val selection = TextRange(
             stored?.selectionStart?.coerceIn(0, state.text.length) ?: state.text.length,
             stored?.selectionEnd?.coerceIn(0, state.text.length) ?: state.text.length,

@@ -99,9 +99,9 @@
     <string name="qd_settings_open_obsidian_after_save">Open Obsidian after saving</string>
     <string name="qd_settings_open_obsidian_enabled">Open Obsidian in the background after a successful save, useful when syncing through Obsidian.</string>
     <string name="qd_settings_open_obsidian_disabled">Do not open Obsidian after saving.</string>
-    <string name="qd_settings_save_draft_on_exit">Save draft on exit</string>
-    <string name="qd_settings_save_draft_enabled">Save to Obsidian by default when the overlay closes.</string>
-    <string name="qd_settings_save_draft_disabled">Keep the draft in the overlay until it is saved manually.</string>
+    <string name="qd_settings_save_draft_on_exit">Save to Obsidian on close</string>
+    <string name="qd_settings_save_draft_enabled">Closing the pop-up adds your text to your note in Obsidian.</string>
+    <string name="qd_settings_save_draft_disabled">Closing the pop-up keeps your text as a draft for next time.</string>
     <string name="qd_settings_system_sidebar">System side launcher support</string>
     <string name="qd_settings_system_sidebar_enabled">Use the system side launcher to open quick capture. Startup and close take slightly longer.</string>
     <string name="qd_settings_system_sidebar_disabled">Let the system side launcher use the home entry action for faster startup.</string>

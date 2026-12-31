@@ -39,7 +39,7 @@ data class DiaryConfig(
     val timestampFormat: String = "list_time",
     val addAnchorIfMissing: Boolean = true,
     val timestampOrder: String = "above",
-    val enterToSave: Boolean = true,
+    val enterToSave: Boolean = false,
     val openObsidianAfterFloatingSave: Boolean = FloatingNoteObsidianLaunchPolicy.DEFAULT_ENABLED,
     val saveDraftOnFloatingClose: Boolean = FloatingNoteEntryPolicy.DEFAULT_SAVE_ON_CLOSE,
     val widgetImageUri: String = "",
@@ -437,7 +437,7 @@ class AppState(application: Application) : AndroidViewModel(application) {
             timestampFormat = prefs.getString("timestamp_format", "list_time") ?: "list_time",
             addAnchorIfMissing = prefs.getBoolean("add_anchor_if_missing", true),
             timestampOrder = prefs.getString("timestamp_order", "above") ?: "above",
-            enterToSave = prefs.getBoolean("enter_to_save", true),
+            enterToSave = prefs.getBoolean("enter_to_save", false),
             openObsidianAfterFloatingSave = prefs.getBoolean(
                 FloatingNoteObsidianLaunchPolicy.PREF_KEY,
                 FloatingNoteObsidianLaunchPolicy.DEFAULT_ENABLED,
