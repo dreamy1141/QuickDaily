@@ -30,7 +30,7 @@ class SettingsTabTest {
     @Test
     fun nightModeDropdownKeepsTheThreeUserFacingChoices() {
         assertEquals(
-            listOf("\u5f00\u542f", "\u5173\u95ed", "\u8ddf\u968f\u7cfb\u7edf"),
+            listOf("On", "Off", "System"),
             listOf(
                 QuickDailyNightMode.DARK,
                 QuickDailyNightMode.LIGHT,
