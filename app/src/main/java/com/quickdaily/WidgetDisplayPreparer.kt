@@ -26,7 +26,7 @@ internal object WidgetDisplayPreparer {
     fun prepareRead(
         items: List<ReadWidgetItem>,
         rules: List<String>,
-        imagePlaceholder: String = "[图片]",
+        imagePlaceholder: String = "[image]",
     ): List<PreparedReadWidgetItem> {
         val mappedDisplays = items.map { item -> readDisplayMapped(item, imagePlaceholder) }
         val displays = mappedDisplays.map { it.first }

@@ -5,7 +5,7 @@ import java.io.File
 
 /** Public files owned by QuickDaily. App settings remain in private storage. */
 object ExternalStoragePaths {
-    private const val APP_DIRECTORY = "QuickDaily"
+    private const val APP_DIRECTORY = "PopupJournal"
     private val LEGACY_LOG_PATTERN = Regex("^QuickDaily_log_\\d{4}-\\d{2}-\\d{2}\\.txt$")
 
     fun diagnosticsDirectory(): File {

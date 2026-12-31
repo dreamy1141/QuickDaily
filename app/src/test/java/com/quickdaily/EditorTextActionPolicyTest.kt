@@ -13,7 +13,6 @@ class EditorTextActionPolicyTest {
             EditorToolbarAction.INLINE_CODE.id,
             EditorToolbarAction.QUOTE.id,
             EditorToolbarAction.CODE_BLOCK.id,
-            EditorToolbarAction.ORDERED_LIST.id,
             EditorToolbarAction.HORIZONTAL_RULE.id,
             EditorToolbarAction.MARKDOWN_LINK.id,
         )

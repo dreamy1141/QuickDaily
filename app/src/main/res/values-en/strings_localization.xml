@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">QuickDaily</string>
+    <string name="app_name">Pop-up Journal</string>
     <string name="widget_description">Quick diary note — view and edit quickly</string>
-    <string name="accessibility_service_desc">QuickDaily quick-note accessibility service. It collapses the notification panel after the quick settings tile is tapped so the overlay can accept input. No content is collected.</string>
+    <string name="accessibility_service_desc">Pop-up Journal quick-note accessibility service. It collapses the notification panel after the quick settings tile is tapped so the overlay can accept input. No content is collected.</string>
     <string name="task_widget_description">Today\'s task list — tap a checkbox to mark a task complete</string>
 
     <string name="qd_language_system">Follow system</string>
     <string name="qd_language_zh">中文</string>
     <string name="qd_language_en">English</string>
     <string name="qd_settings_language_title">App language</string>
-    <string name="qd_settings_language_summary">Follow the system by default, or choose a language for QuickDaily.</string>
+    <string name="qd_settings_language_summary">Follow the system by default, or choose a language for Pop-up Journal.</string>
     <string name="qd_settings_language_saved">Language changed</string>
     <string name="qd_tab_quick_capture">Quick capture</string>
     <string name="qd_tab_widgets">Widgets</string>
@@ -131,7 +131,7 @@
     <string name="qd_main_validation_reselect">%1$s. Choose the Vault again in Settings.</string>
     <string name="qd_main_legacy_path">The old Vault path could not be verified. Choose the Vault again in Settings.</string>
     <string name="qd_main_overlay_permission_title">Overlay permission required</string>
-    <string name="qd_main_overlay_permission_message">Sidebar quick capture must appear above the current app. Allow QuickDaily to display over other apps.</string>
+    <string name="qd_main_overlay_permission_message">Sidebar quick capture must appear above the current app. Allow Pop-up Journal to display over other apps.</string>
     <string name="qd_main_overlay_permission_grant">Grant access</string>
     <string name="qd_main_overlay_permission_later">Not now</string>
 
@@ -149,7 +149,7 @@
     <string name="qd_onboarding_next">Next</string>
     <string name="qd_onboarding_picker_failed">Unable to open the file picker. Try again later.</string>
     <string name="qd_onboarding_settings_failed">Unable to open system settings. Enable the permission manually later.</string>
-    <string name="qd_onboarding_welcome_title">Welcome to QuickDaily</string>
+    <string name="qd_onboarding_welcome_title">Welcome to Pop-up Journal</string>
     <string name="qd_onboarding_welcome_subtitle">External Obsidian widgets and a quick-note overlay</string>
     <string name="qd_onboarding_feature_local_title">Local first</string>
     <string name="qd_onboarding_feature_local_body">Content is written directly to your Obsidian Vault. No network access is required.</string>
@@ -163,7 +163,7 @@
     <string name="qd_onboarding_vault_unselected">Not selected</string>
     <string name="qd_onboarding_select_vault">Choose vault</string>
     <string name="qd_onboarding_reselect_vault">Choose again</string>
-    <string name="qd_onboarding_vault_note">QuickDaily will try to read Obsidian settings. Defaults can still be used when they are unavailable.</string>
+    <string name="qd_onboarding_vault_note">Pop-up Journal will try to read Obsidian settings. Defaults can still be used when they are unavailable.</string>
     <string name="qd_onboarding_permissions_title">Grant permissions</string>
     <string name="qd_onboarding_permissions_subtitle">Complete the core permissions first; the rest can be enabled later.</string>
     <string name="qd_onboarding_importance_core">Core</string>
@@ -174,7 +174,7 @@
     <string name="qd_onboarding_permission_done">Done</string>
     <string name="qd_onboarding_permission_request">Grant</string>
     <string name="qd_onboarding_widgets_title">Add widgets</string>
-    <string name="qd_onboarding_widgets_subtitle">Put quick capture on your home screen and open QuickDaily anytime.</string>
+    <string name="qd_onboarding_widgets_subtitle">Put quick capture on your home screen and open Pop-up Journal anytime.</string>
     <string name="qd_onboarding_quick_widget_title">Quick capture widget</string>
     <string name="qd_onboarding_quick_widget_description">Open quick capture from the home screen</string>
     <string name="qd_onboarding_task_widget_title">Task widget</string>
@@ -220,7 +220,7 @@ Added to home screen</string>
     <string name="qd_permission_quick_settings_description">Used to register quick capture in Quick Settings</string>
     <string name="qd_permission_remote_views_title">Widget RemoteViews</string>
     <string name="qd_permission_remote_views_description">Used by the launcher to load task and diary widget content</string>
-    <string name="qd_permission_accessibility_title">QuickDaily accessibility service</string>
+    <string name="qd_permission_accessibility_title">Pop-up Journal accessibility service</string>
     <string name="qd_permission_accessibility_description">Used to collapse the notification panel and open Obsidian after saving; it does not read screen content</string>
 
     <string name="qd_toolbar_image">Image</string>
@@ -229,6 +229,11 @@ Added to home screen</string>
     <string name="qd_toolbar_list">List</string>
     <string name="qd_toolbar_ordered_list">Ordered list</string>
     <string name="qd_toolbar_bold">Bold</string>
+    <string name="qd_toolbar_italic">Italic</string>
+    <string name="qd_toolbar_highlight">Highlight</string>
+    <string name="qd_toolbar_tag">Tag</string>
+    <string name="qd_toolbar_callout">Callout</string>
+    <string name="qd_toolbar_clear_formatting">Clear formatting</string>
     <string name="qd_toolbar_attachment">Attachment</string>
     <string name="qd_toolbar_camera">Camera</string>
     <string name="qd_toolbar_record">Record</string>
@@ -276,7 +281,7 @@ Added to home screen</string>
     <string name="qd_widget_select_page">Select page</string>
     <string name="qd_widget_toggle_reading_mode">Toggle reading mode</string>
     <string name="qd_widget_add_note">Add note</string>
-    <string name="qd_widget_refresh_prompt">Open QuickDaily to refresh</string>
+    <string name="qd_widget_refresh_prompt">Open Pop-up Journal to refresh</string>
     <string name="qd_widget_refresh_success">Refresh complete</string>
     <string name="qd_widget_loading">Loading…</string>
     <string name="qd_widget_no_tasks">No open tasks</string>
@@ -322,21 +327,21 @@ Added to home screen</string>
     <string name="qd_task_widget_removed">Widget removed</string>
     <string name="qd_task_widget_config_updated_retry">Widget settings changed. Please try again.</string>
     <string name="qd_shortcut_short_label">Quick capture</string>
-    <string name="qd_shortcut_long_label">QuickDaily quick capture</string>
+    <string name="qd_shortcut_long_label">Pop-up Journal quick capture</string>
     <string name="qd_shortcut_request_sent">Creation request sent. Confirm it on the home screen.</string>
     <string name="qd_debug_log_empty">The log is empty</string>
     <string name="qd_debug_share_log">Share beta log</string>
     <string name="qd_debug_share_failed">Could not share</string>
 
-    <string name="qd_notification_floating_title">QuickDaily quick-note overlay</string>
+    <string name="qd_notification_floating_title">Pop-up Journal quick-note overlay</string>
     <string name="qd_notification_floating_running">The overlay is running</string>
     <string name="qd_notification_floating_channel">Quick-note overlay</string>
     <string name="qd_tile_label">Quick note</string>
-    <string name="qd_tile_accessibility_required">Enable the QuickDaily accessibility service first so the tile can collapse the notification panel.</string>
+    <string name="qd_tile_accessibility_required">Enable the Pop-up Journal accessibility service first so the tile can collapse the notification panel.</string>
     <string name="qd_quicknote_widget_label">Quick capture</string>
     <string name="qd_task_widget_label">Task widget</string>
     <string name="qd_read_widget_label">Diary widget</string>
-    <string name="qd_accessibility_service_label">QuickDaily quick-note assistant</string>
+    <string name="qd_accessibility_service_label">Pop-up Journal quick-note assistant</string>
 
     <plurals name="qd_toolbar_visible_count">
         <item quantity="one">%1$d tool is visible. Tap to change tools and their order.</item>

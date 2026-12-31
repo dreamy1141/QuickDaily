@@ -241,30 +241,6 @@ class MainActivity : LocalizedComponentActivity() {
             }
         }
 
-        // 启动时自动检查更新
-        if (appState.config.value.autoCheckUpdate) {
-            lifecycleScope.launch {
-                val result = com.quickdaily.util.UpdateChecker.checkUpdate(currentVersion = BuildConfig.VERSION_NAME, context = this@MainActivity)
-                when (result) {
-                    is com.quickdaily.util.UpdateResult.UpdateAvailable -> {
-                        runOnUiThread {
-                            android.widget.Toast.makeText(
-                                this@MainActivity,
-                                getString(R.string.qd_main_new_version, result.info.version),
-                                android.widget.Toast.LENGTH_LONG
-                            ).show()
-                        }
-                    }
-                    com.quickdaily.util.UpdateResult.UpToDate -> {
-                        // 静默，不打扰用户
-                    }
-                    is com.quickdaily.util.UpdateResult.Failed -> {
-                        // 静默失败，不打扰用户（仅在用户主动检查时才显示错误）
-                    }
-                    else -> {}
-                }
-            }
-        }
     }
 
     /**

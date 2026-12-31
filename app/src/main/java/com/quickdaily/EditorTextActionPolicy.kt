@@ -139,7 +139,7 @@ object EditorTextActionPolicy {
     fun markdownLink(text: String, selection: TextRange): EditorTextActionResult {
         val start = selection.min.coerceIn(0, text.length)
         val end = selection.max.coerceIn(start, text.length)
-        val label = text.substring(start, end).ifBlank { "链接文本" }
+        val label = text.substring(start, end).ifBlank { "link text" }
         val insertion = "[$label](https://)"
         val output = text.substring(0, start) + insertion + text.substring(end)
         return EditorTextActionResult(output, TextRange(start + label.length + 3))

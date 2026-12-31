@@ -224,6 +224,11 @@
     <string name="qd_toolbar_list">列表</string>
     <string name="qd_toolbar_ordered_list">有序列表</string>
     <string name="qd_toolbar_bold">加粗</string>
+    <string name="qd_toolbar_italic">斜体</string>
+    <string name="qd_toolbar_highlight">高亮</string>
+    <string name="qd_toolbar_tag">标签</string>
+    <string name="qd_toolbar_callout">标注</string>
+    <string name="qd_toolbar_clear_formatting">清除格式</string>
     <string name="qd_toolbar_attachment">附件</string>
     <string name="qd_toolbar_camera">拍照</string>
     <string name="qd_toolbar_record">录音</string>

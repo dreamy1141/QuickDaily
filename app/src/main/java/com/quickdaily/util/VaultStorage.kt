@@ -610,7 +610,7 @@ object VaultStorage {
         val saf = SafVirtualPath.parse(rootPath)
         if (saf != null) return listSaf(context, saf, recursive)
         val root = File(rootPath)
-        if (!root.isDirectory) throw VaultStorageException("仓库目录不可读：$rootPath") // localization-legacy: internal scan diagnostic
+        if (!root.isDirectory) throw VaultStorageException("Vault folder is not readable: $rootPath") // localization-legacy: internal scan diagnostic
         val result = mutableListOf<VaultFileMetadata>()
         walkPhysical(root, root, recursive, 0, result)
         return result
@@ -622,7 +622,7 @@ object VaultStorage {
         recursive: Boolean,
     ): List<VaultFileMetadata> {
         val rootPath = SafVirtualPath.rootForUri(treeUri)
-        val parsed = SafVirtualPath.parse(rootPath) ?: throw VaultStorageException("文件夹 URI 无效") // localization-legacy: internal scan diagnostic
+        val parsed = SafVirtualPath.parse(rootPath) ?: throw VaultStorageException("Invalid folder URI") // localization-legacy: internal scan diagnostic
         return listSaf(context, parsed, recursive)
     }
 
@@ -719,11 +719,11 @@ object VaultStorage {
         recursive: Boolean,
     ): List<VaultFileMetadata> {
         val documentRoot = DocumentFile.fromTreeUri(context, root.rootUri)
-            ?: throw VaultStorageException("SAF 文件夹不可访问：${root.rootUri}") // localization-legacy: internal scan diagnostic
+            ?: throw VaultStorageException("SAF folder is not accessible: ${root.rootUri}") // localization-legacy: internal scan diagnostic
         val selectedRoot = resolveDocument(context, documentRoot, root.relativePath)
-            ?: throw VaultStorageException("SAF 文件夹不存在：${root.relativePath}") // localization-legacy: internal scan diagnostic
+            ?: throw VaultStorageException("SAF folder does not exist: ${root.relativePath}") // localization-legacy: internal scan diagnostic
         if (!selectedRoot.exists() || !selectedRoot.isDirectory) {
-            throw VaultStorageException("SAF 文件夹不是目录：${root.relativePath}") // localization-legacy: internal scan diagnostic
+            throw VaultStorageException("SAF path is not a folder: ${root.relativePath}") // localization-legacy: internal scan diagnostic
         }
         val result = mutableListOf<VaultFileMetadata>()
         walkSaf(selectedRoot, root.rootUri, "", recursive, 0, result)
@@ -739,12 +739,12 @@ object VaultStorage {
         result: MutableList<VaultFileMetadata>,
     ) {
         if (depth > MAX_SCAN_DEPTH) {
-            throw VaultStorageException("SAF 文件夹层级超过限制：$MAX_SCAN_DEPTH") // localization-legacy: internal scan diagnostic
+            throw VaultStorageException("SAF folders are nested too deeply: $MAX_SCAN_DEPTH") // localization-legacy: internal scan diagnostic
         }
         val children = try {
             directory.listFiles()
         } catch (error: Exception) {
-            throw VaultStorageException("SAF 子文件夹不可访问", error) // localization-legacy: internal scan diagnostic
+            throw VaultStorageException("SAF subfolder is not accessible", error) // localization-legacy: internal scan diagnostic
         }
         children.forEach { child ->
             val name = child.name.orEmpty()
@@ -754,7 +754,7 @@ object VaultStorage {
                 if (recursive) walkSaf(child, treeUri, relative, true, depth + 1, result)
             } else if (name.endsWith(".md", ignoreCase = true)) {
                 val path = SafDocumentPath.forDocumentUri(child.uri, treeUri)
-                    ?: throw VaultStorageException("SAF 文件身份不可用：$relative") // localization-legacy: internal scan diagnostic
+                    ?: throw VaultStorageException("SAF file identity is unavailable: $relative") // localization-legacy: internal scan diagnostic
                 val lastModified = child.lastModified()
                 // DocumentsContract does not expose a portable creation-time
                 // column through DocumentFile, so the caller intentionally
@@ -773,7 +773,7 @@ object VaultStorage {
     ) {
         if (depth > MAX_SCAN_DEPTH) return
         val children = directory.listFiles()
-            ?: throw VaultStorageException("文件夹不可访问：${directory.path}") // localization-legacy: internal scan diagnostic
+            ?: throw VaultStorageException("Folder is not accessible: ${directory.path}") // localization-legacy: internal scan diagnostic
         children.forEach { child ->
             if (child.isHidden || child.name.startsWith(".")) return@forEach
             val relative = runCatching { root.toPath().relativize(child.toPath()).toString().replace(File.separatorChar, '/') }

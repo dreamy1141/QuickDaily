@@ -11,8 +11,8 @@ enum class ReadWidgetTarget(
     val label: String,
     val labelRes: Int,
 ) {
-    TODAY("today", "今日日记", R.string.qd_read_widget_today),
-    CUSTOM("custom", "自定义页面", R.string.qd_read_widget_custom);
+    TODAY("today", "Today's note", R.string.qd_read_widget_today),
+    CUSTOM("custom", "Custom page", R.string.qd_read_widget_custom);
 
     companion object {
         fun fromKey(value: String?): ReadWidgetTarget =

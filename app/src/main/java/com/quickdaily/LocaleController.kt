@@ -43,13 +43,9 @@ object LocaleController {
             .flatMap { language -> language.systemLocaleTags.map { it to language.tag } }
             .toMap()
 
-    fun selection(context: Context): String {
-        val stored = context.applicationContext
-            .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .getString(PREF_LANGUAGE, SYSTEM)
-            .orEmpty()
-        return normalizeSelection(stored)
-    }
+    /** This build is English only, whatever the phone language is. */
+    @Suppress("UNUSED_PARAMETER")
+    fun selection(context: Context): String = "en"
 
     fun setSelection(context: Context, requestedTag: String): String {
         val normalized = normalizeSelection(requestedTag)

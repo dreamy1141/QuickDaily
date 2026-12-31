@@ -134,7 +134,7 @@ internal object TaskWidgetFolderResolver {
                     TaskWidgetFolderCandidate(
                         file = file,
                         content = null,
-                        readError = IllegalStateException("文件不存在"),
+                        readError = IllegalStateException("File does not exist"),
                     )
                 }
                 is ReadResult.Error -> {
@@ -214,14 +214,14 @@ internal object TaskWidgetFolderResolver {
 
     fun displayName(fileName: String): String =
         if (fileName.endsWith(".md", ignoreCase = true)) {
-            fileName.dropLast(3).ifBlank { "未命名页面" }
+            fileName.dropLast(3).ifBlank { "Untitled page" }
         } else {
-            fileName.ifBlank { "未命名页面" }
+            fileName.ifBlank { "Untitled page" }
         }
 
     fun displayName(context: Context, fileName: String): String {
         val displayName = displayName(fileName)
-        return if (displayName == "未命名页面") {
+        return if (displayName == "Untitled page") {
             LocaleController.localizedContext(context).getString(R.string.qd_widget_unnamed_page)
         } else {
             displayName

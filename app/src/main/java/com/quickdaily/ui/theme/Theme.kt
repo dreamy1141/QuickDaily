@@ -113,7 +113,7 @@ internal enum class QuickDailyAccentPreset(
 ) {
     BLUE(
         key = "blue",
-        label = "蓝色",
+        label = "Blue",
         labelRes = R.string.qd_settings_accent_blue,
         previewColor = Color(0xFF1B6EF3),
         lightPrimary = Color(0xFF1B6EF3),
@@ -127,7 +127,7 @@ internal enum class QuickDailyAccentPreset(
     ),
     PURPLE(
         key = "purple",
-        label = "紫色",
+        label = "Purple",
         labelRes = R.string.qd_settings_accent_purple,
         previewColor = Color(0xFF6750A4),
         lightPrimary = Color(0xFF6750A4),
@@ -141,7 +141,7 @@ internal enum class QuickDailyAccentPreset(
     ),
     GREEN(
         key = "green",
-        label = "绿色",
+        label = "Green",
         labelRes = R.string.qd_settings_accent_green,
         previewColor = Color(0xFF006C4C),
         lightPrimary = Color(0xFF006C4C),
@@ -155,7 +155,7 @@ internal enum class QuickDailyAccentPreset(
     ),
     ORANGE(
         key = "orange",
-        label = "橙色",
+        label = "Orange",
         labelRes = R.string.qd_settings_accent_orange,
         previewColor = Color(0xFF8C5000),
         lightPrimary = Color(0xFF8C5000),
@@ -169,7 +169,7 @@ internal enum class QuickDailyAccentPreset(
     ),
     PINK(
         key = "pink",
-        label = "粉色",
+        label = "Pink",
         labelRes = R.string.qd_settings_accent_pink,
         previewColor = Color(0xFF9C2D6D),
         lightPrimary = Color(0xFF9C2D6D),
@@ -183,7 +183,7 @@ internal enum class QuickDailyAccentPreset(
     ),
     TEAL(
         key = "teal",
-        label = "青色",
+        label = "Teal",
         labelRes = R.string.qd_settings_accent_teal,
         previewColor = Color(0xFF006874),
         lightPrimary = Color(0xFF006874),
@@ -268,9 +268,9 @@ internal object QuickDailyThemePreferences {
 }
 
 internal enum class QuickDailyNightMode(val key: String, val label: String, val labelRes: Int) {
-    SYSTEM("system", "\u8ddf\u968f\u7cfb\u7edf", R.string.qd_night_mode_system),
-    LIGHT("light", "\u5173\u95ed", R.string.qd_night_mode_light),
-    DARK("dark", "\u5f00\u542f", R.string.qd_night_mode_dark);
+    SYSTEM("system", "System", R.string.qd_night_mode_system),
+    LIGHT("light", "Off", R.string.qd_night_mode_light),
+    DARK("dark", "On", R.string.qd_night_mode_dark);
 
     companion object {
         fun fromKey(key: String?): QuickDailyNightMode =

@@ -1713,15 +1713,24 @@ fun NoteEditDialog(
             EditorToolbarAction.ORDERED_LIST -> applyTextAction(
                 EditorLinePrefixPolicy.apply(tfv.text, tfv.selection, action)
             )
-            EditorToolbarAction.BOLD -> {
-                val t = tfv.text
-                val c = tfv.selection.start
-                if (c >= 2 && c + 2 <= t.length && t.substring(c - 2, c) == "**" && t.substring(c, c + 2) == "**") {
-                    applyTextChange(TextFieldValue(t.substring(0, c - 2) + t.substring(c + 2), TextRange(c - 2)), forceUndo = true)
-                } else {
-                    applyTextChange(TextFieldValue(t.substring(0, c) + "****" + t.substring(c), TextRange(c + 2)), forceUndo = true)
-                }
-            }
+            EditorToolbarAction.BOLD -> applyTextAction(
+                EditorInlineStylePolicy.toggle(tfv.text, tfv.selection, "**")
+            )
+            EditorToolbarAction.ITALIC -> applyTextAction(
+                EditorInlineStylePolicy.toggle(tfv.text, tfv.selection, "*")
+            )
+            EditorToolbarAction.HIGHLIGHT -> applyTextAction(
+                EditorInlineStylePolicy.toggle(tfv.text, tfv.selection, "==")
+            )
+            EditorToolbarAction.TAG -> applyTextAction(
+                EditorInlineStylePolicy.insertTag(tfv.text, tfv.selection)
+            )
+            EditorToolbarAction.CALLOUT -> applyTextAction(
+                EditorInlineStylePolicy.callout(tfv.text, tfv.selection)
+            )
+            EditorToolbarAction.CLEAR_FORMATTING -> applyTextAction(
+                EditorInlineStylePolicy.clearFormatting(tfv.text, tfv.selection)
+            )
             EditorToolbarAction.STRIKETHROUGH -> applyTextAction(
                 EditorTextActionPolicy.toggleDelimiter(tfv.text, tfv.selection, "~~")
             )
@@ -2755,7 +2764,7 @@ private fun FullScreenNoteEditSurface(
                         decorationBox = { inner ->
                             if (textFieldValue.text.isEmpty()) {
                                 Text(
-                                    "\u5199\u70b9\u4ec0\u4e48...",
+                                    "Write something...",
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
@@ -2800,7 +2809,7 @@ private fun FullScreenNoteEditSurface(
                 ) {
                     if (wikilinkLoading) {
                         Text(
-                            "\u6b63\u5728\u52a0\u8f7d\u9875\u9762...",
+                            "Loading page...",
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
                             style = MaterialTheme.typography.bodySmall,
                         )

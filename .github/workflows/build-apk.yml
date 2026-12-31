@@ -2,7 +2,7 @@
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, popup-journal ]
   workflow_dispatch:
 
 jobs:
@@ -38,5 +38,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: QuickDaily-${{ github.sha }}
+          name: Pop-up-Journal
           path: app/build/outputs/apk/release/app-release.apk

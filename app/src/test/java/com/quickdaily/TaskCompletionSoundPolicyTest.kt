@@ -13,7 +13,7 @@ class TaskCompletionSoundPolicyTest {
             listOf("classic", "electronic", "beep", "system", "silent"),
             TaskCompletionSoundMode.entries.map { it.key },
         )
-        assertEquals("系统", TaskCompletionSoundMode.SYSTEM.label)
+        assertEquals("System", TaskCompletionSoundMode.SYSTEM.label)
     }
 
     @Test

@@ -201,13 +201,12 @@ class FloatingNoteService : LocalizedLifecycleService() {
             FloatingNoteTiming.mark("foreground_start")
             startForeground(NOTIFICATION_ID, buildNotification())
             FloatingNoteTiming.mark("foreground_ready")
-            val view = FloatingNoteComposeView(this) { requestClose("back") }.apply {
-                setOnKeyListener { _, keyCode, event ->
-                    if (keyCode == android.view.KeyEvent.KEYCODE_BACK && event.action == android.view.KeyEvent.ACTION_UP) {
-                        requestClose("back")
-                        true
-                    } else false
-                }
+            val view = FloatingNoteComposeView(
+                context = this,
+                onBackRequested = { setOverlayFocusable(false) },
+                onTouchInside = { setOverlayFocusable(true) },
+                onTouchOutside = { setOverlayFocusable(false) },
+            ).apply {
                 setViewTreeLifecycleOwner(viewTreeOwner)
                 setViewTreeSavedStateRegistryOwner(viewTreeOwner)
                 setViewTreeViewModelStoreOwner(viewTreeOwner)
@@ -653,6 +652,21 @@ class FloatingNoteService : LocalizedLifecycleService() {
         state.selectionEnd = inserted.selection.end
         FloatingNoteDraftStore.persist(this, state)
         recordingState = FloatingNoteRecordingPolicy.afterFinalize(recordingState)
+    }
+
+    /**
+     * The note stays on screen until it is saved or closed. While it is not focusable, the
+     * keyboard and the Back button belong to the app behind it.
+     */
+    private fun setOverlayFocusable(focusable: Boolean) {
+        val view = overlayView ?: return
+        val params = windowParams ?: return
+        val notFocusable = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+        if ((params.flags and notFocusable == 0) == focusable) return
+        params.flags = if (focusable) params.flags and notFocusable.inv() else params.flags or notFocusable
+        if (focusable) view.requestKeyboardOnFocus()
+        runCatching { windowManager.updateViewLayout(view, params) }
+            .onFailure { BetaLogger.logException("FloatingNote/Window", "focus_change_failed", it) }
     }
 
     private fun beginMoveOverlay() {

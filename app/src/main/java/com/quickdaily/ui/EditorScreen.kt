@@ -80,6 +80,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import com.quickdaily.CaptureFileUtil
 import com.quickdaily.EditorMediaUtil
+import com.quickdaily.EditorInlineStylePolicy
 import com.quickdaily.EditorToolbarAction
 import com.quickdaily.EditorStampAction
 import com.quickdaily.EditorStampToggleState
@@ -139,8 +140,8 @@ fun EditorScreen(
     val initialTitle = remember(todayPath) {
         val fileName = SafDocumentPath.leafName(todayPath)
             ?: todayPath.substringAfterLast('/').takeIf { it.isNotBlank() }
-            ?: "QuickDaily"
-        fileName.removeSuffix(".md").ifBlank { "QuickDaily" }
+            ?: "Pop-up Journal"
+        fileName.removeSuffix(".md").ifBlank { "Pop-up Journal" }
     }
     val title by produceState(initialValue = initialTitle, todayPath) {
         value = initialTitle
@@ -149,7 +150,7 @@ fun EditorScreen(
                 runCatching { SafDocumentPath.leafName(context, todayPath) }.getOrNull()
             }
             if (!resolved.isNullOrBlank()) {
-                value = resolved.removeSuffix(".md").ifBlank { "QuickDaily" }
+                value = resolved.removeSuffix(".md").ifBlank { "Pop-up Journal" }
             }
         }
     }
@@ -517,7 +518,7 @@ fun EditorScreen(
         topBar = {
             Column {
             TopAppBar(
-                title = { Text(title.ifEmpty { "QuickDaily" }, style = MaterialTheme.typography.titleMedium) },
+                title = { Text(title.ifEmpty { "Pop-up Journal" }, style = MaterialTheme.typography.titleMedium) },
                 actions = {
 
                     TextButton(onClick = {
@@ -529,7 +530,7 @@ fun EditorScreen(
                                     ?: context.getString(R.string.qd_editor_save_incomplete), Toast.LENGTH_LONG).show()
                             } else {
                                 val storage = VaultStoragePrefs.current(context)
-                                val vaultId = context.getSharedPreferences("QuickDaily", 0)
+                                val vaultId = context.getSharedPreferences("Pop-up Journal", 0)
                                     .getString(VaultStoragePrefs.OBSIDIAN_VAULT_ID_KEY, "")
                                     .orEmpty()
                                 val uri = FloatingNoteObsidianLaunchPolicy.buildOpenUri(
@@ -714,19 +715,24 @@ fun EditorScreen(
                                                 action,
                                             )
                                         )
-                                        EditorToolbarAction.BOLD -> {
-                                            val t = textFieldValue.text
-                                            val c = textFieldValue.selection.start
-                                            val nt = if (c >= 2 && c + 2 <= t.length && t.substring(c - 2, c) == "**" && t.substring(c, c + 2) == "**") {
-                                                t.substring(0, c - 2) + t.substring(c + 2)
-                                            } else {
-                                                t.substring(0, c) + "****" + t.substring(c)
-                                            }
-                                            val nc = if (nt.length < t.length) c - 2 else c + 2
-                                            stampToggleState = stampToggleState.clear()
-                                            textFieldValue = TextFieldValue(nt, TextRange(nc))
-                                            appState.onContentChanged(nt, forceUndoPoint = true)
-                                        }
+                                        EditorToolbarAction.BOLD -> applyTextAction(
+                                            EditorInlineStylePolicy.toggle(textFieldValue.text, textFieldValue.selection, "**")
+                                        )
+                                        EditorToolbarAction.ITALIC -> applyTextAction(
+                                            EditorInlineStylePolicy.toggle(textFieldValue.text, textFieldValue.selection, "*")
+                                        )
+                                        EditorToolbarAction.HIGHLIGHT -> applyTextAction(
+                                            EditorInlineStylePolicy.toggle(textFieldValue.text, textFieldValue.selection, "==")
+                                        )
+                                        EditorToolbarAction.TAG -> applyTextAction(
+                                            EditorInlineStylePolicy.insertTag(textFieldValue.text, textFieldValue.selection)
+                                        )
+                                        EditorToolbarAction.CALLOUT -> applyTextAction(
+                                            EditorInlineStylePolicy.callout(textFieldValue.text, textFieldValue.selection)
+                                        )
+                                        EditorToolbarAction.CLEAR_FORMATTING -> applyTextAction(
+                                            EditorInlineStylePolicy.clearFormatting(textFieldValue.text, textFieldValue.selection)
+                                        )
                                         EditorToolbarAction.UNDO -> {
                                             appState.undo()
                                             BetaLogger.log("Toolbar", "undo")

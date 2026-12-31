@@ -201,7 +201,7 @@
     <string name="qd_settings_debug_log_warning">Full debug logs may include diary content and local paths. Enable this only when investigating a bug.</string>
     <string name="qd_settings_share_beta_log">Share beta log</string>
     <string name="qd_settings_permission_heading">Permissions</string>
-    <string name="qd_settings_permission_intro">These permissions are used by QuickDaily. Grant only the ones you need.</string>
+    <string name="qd_settings_permission_intro">These permissions are used by Pop-up Journal. Grant only the ones you need.</string>
     <string name="qd_settings_permission_granted">Granted</string>
     <string name="qd_settings_permission_not_granted">Not granted</string>
     <string name="qd_settings_permission_not_required">Not required on this system</string>

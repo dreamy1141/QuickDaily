@@ -37,11 +37,11 @@ class EditorStampPolicyTest {
     }
 
     @Test
-    fun chineseDateTimeFormatsKeepTheRequestedShape() {
+    fun dateTimeFormatsKeepTheRequestedShape() {
         val dateTime = EditorStampPolicy.timestampInsertion("date_time")
         val listDateTime = EditorStampPolicy.timestampInsertion("list_date_time")
-        assertTrue(Regex("\\d{4}年\\d{1,2}月\\d{1,2}日 \\d{2}:\\d{2} ").matches(checkNotNull(dateTime)))
-        assertTrue(Regex("- \\d{4}年\\d{1,2}月\\d{1,2}日 \\d{2}:\\d{2} ").matches(checkNotNull(listDateTime)))
+        assertTrue(Regex("\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2} ").matches(checkNotNull(dateTime)))
+        assertTrue(Regex("- \\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2} ").matches(checkNotNull(listDateTime)))
     }
 
     @Test

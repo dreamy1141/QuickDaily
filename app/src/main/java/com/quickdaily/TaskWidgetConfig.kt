@@ -15,11 +15,11 @@ enum class TaskWidgetScope(
     val label: String,
     val labelRes: Int,
 ) {
-    TODAY("today", "今日任务", R.string.qd_widget_scope_today),
-    WEEK("week", "本周任务", R.string.qd_widget_scope_week),
-    MONTH("month", "本月任务", R.string.qd_widget_scope_month),
-    CUSTOM("custom", "自定义页面任务", R.string.qd_widget_scope_custom),
-    CUSTOM_FOLDER("custom_folder", "自定义文件夹任务", R.string.qd_widget_scope_custom_folder);
+    TODAY("today", "Today's tasks", R.string.qd_widget_scope_today),
+    WEEK("week", "This week's tasks", R.string.qd_widget_scope_week),
+    MONTH("month", "This month's tasks", R.string.qd_widget_scope_month),
+    CUSTOM("custom", "Custom page tasks", R.string.qd_widget_scope_custom),
+    CUSTOM_FOLDER("custom_folder", "Custom folder tasks", R.string.qd_widget_scope_custom_folder);
 
     companion object {
         fun fromKey(value: String?): TaskWidgetScope =
@@ -33,10 +33,10 @@ enum class TaskWidgetFolderTimeWindow(
     val labelRes: Int,
     val rollingDays: Int?,
 ) {
-    TODAY("today", "今日任务", R.string.qd_widget_scope_today, 1),
-    WEEK("week", "本周任务", R.string.qd_widget_scope_week, 7),
-    MONTH("month", "本月任务", R.string.qd_widget_scope_month, 30),
-    ALL("all", "所有任务", R.string.qd_widget_window_all, null);
+    TODAY("today", "Today's tasks", R.string.qd_widget_scope_today, 1),
+    WEEK("week", "This week's tasks", R.string.qd_widget_scope_week, 7),
+    MONTH("month", "This month's tasks", R.string.qd_widget_scope_month, 30),
+    ALL("all", "All tasks", R.string.qd_widget_window_all, null);
 
     companion object {
         fun fromKey(value: String?): TaskWidgetFolderTimeWindow =
@@ -203,7 +203,7 @@ object TaskWidgetConfigStore {
 
     fun displayName(config: TaskWidgetConfig): String =
         when (config.scope) {
-            TaskWidgetScope.CUSTOM_FOLDER -> config.customFolderName.ifBlank { "自定义文件夹" }
+            TaskWidgetScope.CUSTOM_FOLDER -> config.customFolderName.ifBlank { "Custom folder" }
             else -> displayName(config.customRelativePath)
         }
 

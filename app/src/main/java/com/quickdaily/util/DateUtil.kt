@@ -116,5 +116,5 @@ object DateUtil {
 
     /** 当前本地日期和时间，供 QuickDaily 的中文快速记录格式使用。 */
     fun nowDateTimeChineseStr(): String =
-        LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy年M月d日 HH:mm"))
+        LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
 }

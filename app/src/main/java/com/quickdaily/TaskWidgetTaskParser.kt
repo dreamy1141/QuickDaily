@@ -156,13 +156,13 @@ internal object TaskWidgetDateGrouping {
             runCatching {
                 val normalizedYear = if (parsedYear < 100) parsedYear + 2000 else parsedYear
                 val dayOfWeek = LocalDate.of(normalizedYear, month, day).dayOfWeek.value
-                listOf("一", "二", "三", "四", "五", "六", "日")[dayOfWeek - 1]
+                listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")[dayOfWeek - 1]
             }.getOrNull()
         }
         return if (weekday == null) {
-            "${month}月${day}日"
+            "$month/$day"
         } else {
-            "${month}月${day}日，周$weekday"
+            "$weekday, $month/$day"
         }
     }
 

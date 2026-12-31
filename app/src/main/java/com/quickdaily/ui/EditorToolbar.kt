@@ -24,7 +24,12 @@ import androidx.compose.material.icons.filled.CheckBoxOutlineBlank
 import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.AccessTime
+import androidx.compose.material.icons.filled.BorderColor
 import androidx.compose.material.icons.filled.FormatBold
+import androidx.compose.material.icons.filled.FormatClear
+import androidx.compose.material.icons.filled.FormatItalic
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material.icons.filled.FormatQuote
 import androidx.compose.material.icons.filled.FormatStrikethrough
 import androidx.compose.material.icons.filled.FormatIndentDecrease
@@ -237,7 +242,7 @@ fun EditorToolbarActionIcon(
         EditorToolbarAction.IMAGE -> Icon(Icons.Default.Image, actionDescription, tint = tint, modifier = modifier)
         EditorToolbarAction.TASK -> Icon(Icons.Default.CheckBoxOutlineBlank, actionDescription, tint = tint, modifier = modifier)
         EditorToolbarAction.HEADING -> androidx.compose.material3.Text(
-            "#",
+            "H",
             color = tint,
             style = MaterialTheme.typography.titleMedium,
             modifier = modifier,
@@ -301,6 +306,11 @@ fun EditorToolbarActionIcon(
         EditorToolbarAction.CODE_BLOCK -> Icon(Icons.Default.Code, actionDescription, tint = tint, modifier = modifier)
         EditorToolbarAction.HORIZONTAL_RULE -> Icon(Icons.Default.Remove, actionDescription, tint = tint, modifier = modifier)
         EditorToolbarAction.MARKDOWN_LINK -> Icon(Icons.Default.InsertLink, actionDescription, tint = tint, modifier = modifier)
+        EditorToolbarAction.ITALIC -> Icon(Icons.Default.FormatItalic, actionDescription, tint = tint, modifier = modifier)
+        EditorToolbarAction.HIGHLIGHT -> Icon(Icons.Default.BorderColor, actionDescription, tint = tint, modifier = modifier)
+        EditorToolbarAction.TAG -> Icon(Icons.Default.Tag, actionDescription, tint = tint, modifier = modifier)
+        EditorToolbarAction.CALLOUT -> Icon(Icons.Default.Info, actionDescription, tint = tint, modifier = modifier)
+        EditorToolbarAction.CLEAR_FORMATTING -> Icon(Icons.Default.FormatClear, actionDescription, tint = tint, modifier = modifier)
         EditorToolbarAction.UNDO -> Icon(Icons.Default.Undo, actionDescription, tint = tint, modifier = modifier)
         EditorToolbarAction.REDO -> Icon(Icons.Default.Redo, actionDescription, tint = tint, modifier = modifier)
     }

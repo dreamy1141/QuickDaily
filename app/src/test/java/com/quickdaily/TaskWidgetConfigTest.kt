@@ -40,7 +40,7 @@ class TaskWidgetConfigTest {
             customFolderName = "Tasks",
         )
 
-        assertEquals("自定义文件夹任务", config.scope.label)
+        assertEquals("Custom folder tasks", config.scope.label)
         assertEquals(TaskWidgetFolderTimeWindow.MONTH, config.folderTimeWindow)
         assertFalse(config.folderIncludeSubfolders)
         assertEquals("Tasks", TaskWidgetConfigStore.displayName(config))
@@ -49,7 +49,7 @@ class TaskWidgetConfigTest {
     @Test
     fun folderDisplayNameStripsMarkdownExtensionRegardlessOfCase() {
         assertEquals("Today", TaskWidgetFolderResolver.displayName("Today.Md"))
-        assertEquals("未命名页面", TaskWidgetFolderResolver.displayName(".md"))
+        assertEquals("Untitled page", TaskWidgetFolderResolver.displayName(".md"))
     }
 
     @Test

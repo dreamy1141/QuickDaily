@@ -228,7 +228,7 @@ internal fun prepareMdLines(
         val rawLine = sourceLines.getOrNull(index)?.rawLine
         when (line) {
             MdLine.Blank -> Triple(DisplayText(""), 0, null as SourceDisplayMap?)
-            is MdLine.Image -> Triple(DisplayText(line.alt.ifEmpty { "[图片: ${line.path}]" }), 0, null)
+            is MdLine.Image -> Triple(DisplayText(line.alt.ifEmpty { "[image: ${line.path}]" }), 0, null)
             is MdLine.Heading -> mappedMdInline(rawLine, line.text)
             is MdLine.Task -> mappedMdInline(rawLine, line.text)
             is MdLine.Bullet -> mappedMdInline(rawLine, line.text)

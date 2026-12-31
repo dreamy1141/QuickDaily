@@ -8,27 +8,22 @@ class EditorToolbarPolicyTest {
     @Test
     fun defaultOrderUsesRecommendedVisibleSequence() {
         assertEquals(
-            listOf(
-                "task", "heading", "wikilink", "image", "camera", "record", "timestamp", "undo", "redo",
-                "indent", "outdent", "move_line_up", "move_line_down", "date_stamp", "list", "ordered_list", "bold",
-                "attachment", "cut_line", "strikethrough", "inline_code", "quote", "code_block",
-                "horizontal_rule", "markdown_link",
-            ),
+            listOf("bold", "italic", "highlight", "list", "ordered_list", "task", "undo", "heading", "wikilink", "tag", "callout", "clear_formatting", "redo", "timestamp", "image", "camera", "record", "indent", "outdent", "move_line_up", "move_line_down", "date_stamp", "attachment", "cut_line", "strikethrough", "inline_code", "quote", "code_block", "horizontal_rule", "markdown_link"),
             EditorToolbarPolicy.defaultOrder.map { it.id },
         )
         assertEquals(
-            setOf(
-                "task", "heading", "wikilink", "image", "camera", "record", "timestamp", "undo", "redo",
-                "indent", "outdent", "move_line_up", "move_line_down", "date_stamp",
-            ),
+            setOf("bold", "italic", "highlight", "list", "ordered_list", "task", "undo", "heading", "wikilink", "tag", "callout", "clear_formatting", "redo", "timestamp", "image", "camera", "record", "indent", "outdent", "move_line_up", "move_line_down", "date_stamp"),
             EditorToolbarPolicy.defaultVisible,
         )
     }
 
     @Test
-    fun orderedListIsSchema6AndHiddenByDefault() {
+    fun journalStylesAreOnTheFirstPopupPage() {
         assertEquals(6, EditorToolbarPolicy.CURRENT_SCHEMA_VERSION)
-        assertTrue(EditorToolbarAction.ORDERED_LIST.id !in EditorToolbarPolicy.defaultVisible)
+        assertEquals(
+            listOf("bold", "italic", "highlight", "list", "ordered_list", "task", "undo"),
+            EditorToolbarPolicy.defaultOrder.filter { it.id in EditorToolbarPolicy.defaultVisible }.take(7).map { it.id },
+        )
     }
 
     @Test
@@ -142,12 +137,7 @@ class EditorToolbarPolicyTest {
         val moved = EditorToolbarPolicy.move(order, "image", "record")
 
         assertEquals(
-            listOf(
-                "task", "heading", "wikilink", "camera", "record", "image", "timestamp", "undo", "redo",
-                "indent", "outdent", "move_line_up", "move_line_down", "date_stamp", "list", "ordered_list", "bold", "attachment",
-                "cut_line", "strikethrough", "inline_code", "quote", "code_block",
-                "horizontal_rule", "markdown_link",
-            ),
+            listOf("bold", "italic", "highlight", "list", "ordered_list", "task", "undo", "heading", "wikilink", "tag", "callout", "clear_formatting", "redo", "timestamp", "camera", "record", "image", "indent", "outdent", "move_line_up", "move_line_down", "date_stamp", "attachment", "cut_line", "strikethrough", "inline_code", "quote", "code_block", "horizontal_rule", "markdown_link"),
             moved.map { it.id },
         )
     }

@@ -94,7 +94,7 @@ class TaskWidgetTaskParserTest {
         assertEquals(listOf(today), TaskWidgetDateGrouping.withHeaders(listOf(today), "2026-08-20"))
 
         val grouped = TaskWidgetDateGrouping.withHeaders(listOf(today, yesterday), "2026-08-20")
-        assertEquals(listOf("8月20日，周四", "今天", "8月19日，周三", "昨天"), grouped.map { it.text })
+        assertEquals(listOf("Thu, 8/20", "今天", "Wed, 8/19", "昨天"), grouped.map { it.text })
         assertTrue(grouped[0].isDateHeader)
         assertTrue(grouped[0].isFirstDateHeader)
         assertTrue(grouped[2].isDateHeader)
@@ -103,7 +103,7 @@ class TaskWidgetTaskParserTest {
 
     @Test
     fun dateHeaderUsesMonthDayAndChineseWeekday() {
-        assertEquals("8月24日，周一", TaskWidgetDateGrouping.labelFor("2026-08-24"))
+        assertEquals("Mon, 8/24", TaskWidgetDateGrouping.labelFor("2026-08-24"))
     }
 
     @Test
