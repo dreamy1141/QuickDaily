@@ -305,10 +305,15 @@ object VaultStoragePrefs {
             .ifBlank { path.takeUnless(SafVirtualPath::isSafPath).orEmpty() }
 
     fun selectVault(context: Context, uri: Uri, useSaf: Boolean): String? {
-        if (useSaf) return saveSaf(context, uri)
-        val path = localPathForTree(uri) ?: return null
-        saveFile(context, path)
-        return path
+        val path = if (useSaf) null else localPathForTree(uri)
+        if (path != null && hasLocalFileAccess(context) && LocalVaultAccess.verify(path)) {
+            saveFile(context, path)
+            return path
+        }
+        // Android's picker often returns a folder without a plain path (its "Documents" shortcut
+        // does), and a path is useless without all-files access. The picker's own grant to this
+        // one folder works in both cases.
+        return saveSaf(context, uri)?.takeIf { hasPersistedSafGrant(context) }
     }
 
     /** Called on IO; migration is offered only when the same local folder is already accessible. */

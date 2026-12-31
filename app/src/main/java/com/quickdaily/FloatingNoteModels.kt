@@ -181,9 +181,19 @@ internal object FloatingNoteEntryPolicy {
 
     fun keepDraftOnClose(context: Context): Boolean = !shouldSaveOnClose(context)
 
-    fun isSystemSidebarSupportEnabled(context: Context): Boolean =
-        context.getSharedPreferences(FLOATING_NOTE_PREFS, Context.MODE_PRIVATE)
-            .getBoolean(PREF_SYSTEM_SIDEBAR_SUPPORT, DEFAULT_SYSTEM_SIDEBAR_SUPPORT)
+    /**
+     * Always on in this build. The other host is an Activity, which Android stops as soon as the
+     * app behind it is used, so it can never stay open.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    fun isSystemSidebarSupportEnabled(context: Context): Boolean = true
+
+    fun requestOverlayPermission(context: Context) {
+        context.startActivity(Intent(context, MainActivity::class.java).apply {
+            putExtra(MainActivity.EXTRA_REQUEST_FLOATING_PERMISSION, true)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        })
+    }
 
     fun launchLegacyEditor(
         context: Context,

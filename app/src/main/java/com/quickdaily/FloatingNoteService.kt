@@ -528,9 +528,7 @@ class FloatingNoteService : LocalizedLifecycleService() {
                         }
                         if (closingOverlay || draftCloseJob?.isActive == true || overlayView == null) return@launch
                         FloatingNoteSaveReceipts(this@FloatingNoteService).acknowledge(request.path)
-                        if (!FloatingNoteEntryPolicy.isSystemSidebarSupportEnabled(this@FloatingNoteService)) {
-                            Toast.makeText(this@FloatingNoteService, getString(R.string.qd_editor_saved), Toast.LENGTH_SHORT).show()
-                        }
+                        Toast.makeText(this@FloatingNoteService, getString(R.string.qd_editor_saved), Toast.LENGTH_SHORT).show()
                         val openedObsidian = FloatingNoteObsidianLauncher.openAfterSuccessfulSave(
                             this@FloatingNoteService,
                             state.targetRelativePath,

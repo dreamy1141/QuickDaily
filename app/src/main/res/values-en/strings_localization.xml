@@ -57,7 +57,7 @@
     <string name="qd_vault_use_absolute">Use this absolute path</string>
     <string name="qd_vault_absolute_required">Enter a valid absolute path, such as /storage/emulated/0/Documents/Vault.</string>
     <string name="qd_vault_local_hint">Local absolute paths are the default and require All files access. Select a folder or enter the full path.</string>
-    <string name="qd_vault_local_unavailable">This folder has no known local absolute path. Enter a local path or enable SAF compatibility mode.</string>
+    <string name="qd_vault_local_unavailable">Android did not give access to that folder. Try choosing it again, or pick a different folder.</string>
     <string name="qd_vault_saf_mode">SAF compatibility mode (cloud folders)</string>
     <string name="qd_vault_saf_hint">Use a system folder grant. Enable this only for storage providers such as cloud folders.</string>
     <string name="qd_save_filename_changed">The storage provider changed the file name. Your note remains in the draft.</string>
@@ -365,7 +365,8 @@ Added to home screen</string>
     <string name="qd_ob_custom_daily_source">Custom daily note configuration</string>
     <string name="qd_ob_same_folder">Same folder as the current note</string>
     <string name="qd_ob_subfolder">%1$s subfolder of the current note folder</string>
-    <string name="qd_onboarding_selected_vault_hint">The selected folder is used automatically and requires All files access. You can edit its path in Settings.</string>
+    <string name="qd_onboarding_selected_vault_hint">Choose your Obsidian vault folder. The app only gets access to that folder.</string>
+    <string name="qd_vault_selected">Vault set: %1$s</string>
     <string name="qd_ob_config_folder_invalid">Select a configuration folder directly inside the current vault, with a name starting with a dot, such as .obsidian.</string>
     <string name="qd_settings_fas_mode">SAF compatibility mode</string>
 </resources>

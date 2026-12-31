@@ -23,7 +23,15 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
+      - name: Restore signing key
+        id: signing-key
+        uses: actions/cache@v4
+        with:
+          path: debug.keystore
+          key: popup-signing-key-v1
+
       - name: Generate debug keystore
+        if: steps.signing-key.outputs.cache-hit != 'true'
         run: |
           keytool -genkey -v -keystore debug.keystore \
             -alias androiddebugkey -keyalg RSA -keysize 2048 \

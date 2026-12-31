@@ -177,6 +177,11 @@ fun OnboardingScreen(
                         fasCompatibilityMode = if (com.quickdaily.util.SafVirtualPath.isSafPath(path)) true else current.fasCompatibilityMode,
                     )
                 }
+                android.widget.Toast.makeText(
+                    context,
+                    context.getString(com.quickdaily.R.string.qd_vault_selected, VaultStoragePrefs.displayName(context)),
+                    android.widget.Toast.LENGTH_LONG,
+                ).show()
                 appState.loadEditorTarget(appState.editorTargetRelativePath.value)
                 detectObsidian(path)
             }

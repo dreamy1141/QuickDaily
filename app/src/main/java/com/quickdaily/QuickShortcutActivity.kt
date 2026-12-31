@@ -27,7 +27,7 @@ class QuickShortcutActivity : LocalizedComponentActivity() {
             "shortcut overlayStarted=$overlayStarted requestId=${request.requestId}",
         )
         if (!overlayStarted) {
-            FloatingNoteEntryPolicy.launchLegacyEditor(this, FloatingNoteSource.SHORTCUT)
+            FloatingNoteEntryPolicy.requestOverlayPermission(this)
             finish()
             overridePendingTransition(0, 0)
             return

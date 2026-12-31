@@ -864,6 +864,11 @@ fun SettingsScreen(
             scope.launch {
             val path = withContext(Dispatchers.IO) { VaultStoragePrefs.selectVault(context, it, useSafVaultPicker) }
             if (path != null) {
+                android.widget.Toast.makeText(
+                    context,
+                    context.getString(com.quickdaily.R.string.qd_vault_selected, VaultStoragePrefs.displayName(context)),
+                    android.widget.Toast.LENGTH_LONG,
+                ).show()
                 vaultPathDraft = SettingsVaultPathPolicy.onPickedVault(
                     pickedVaultPath = path,
                     visiblePath = VaultStoragePrefs.visibleLocalPath(path),
@@ -2381,23 +2386,6 @@ private fun StructuredEditorSettingsTab(
                             },
                             trailingContent = {
                                 Switch(config.saveDraftOnFloatingClose, { onConfigChange { copy(saveDraftOnFloatingClose = it) } })
-                            },
-                        )
-                        SettingsDivider()
-                        ListItem(
-                            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            headlineContent = { Text(stringResource(R.string.qd_settings_system_sidebar)) },
-                            supportingContent = {
-                                Text(
-                                    settingSwitchDescription(
-                                        enabled = config.systemSidebarSupport,
-                                        enabledText = stringResource(R.string.qd_settings_system_sidebar_enabled),
-                                        disabledText = stringResource(R.string.qd_settings_system_sidebar_disabled),
-                                    ),
-                                )
-                            },
-                            trailingContent = {
-                                Switch(config.systemSidebarSupport, { onConfigChange { copy(systemSidebarSupport = it) } })
                             },
                         )
                     }

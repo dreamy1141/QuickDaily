@@ -1045,7 +1045,22 @@ class NoteEditActivity : LocalizedComponentActivity() {
         fullScreen = false
         floatingDraft.displayTitle = dialogTitle
         FloatingNoteDraftStore.persist(this, floatingDraft)
-        applyFloatingWindow()
+        val shown = android.provider.Settings.canDrawOverlays(this) &&
+            FloatingNoteControllerProvider.forContext(this).showOrFocus(
+                FloatingNoteRequest(
+                    source = floatingSource,
+                    returnToHomeAfterClose = false,
+                    targetRelativePath = targetRelativePath,
+                    displayTitle = dialogTitle,
+                    rememberTarget = floatingDraft.rememberTarget,
+                ),
+            )
+        if (shown) {
+            finish()
+            overridePendingTransition(0, 0)
+        } else {
+            applyFloatingWindow()
+        }
     }
 
     private fun captureFloatingPositionBeforeFullscreen() {

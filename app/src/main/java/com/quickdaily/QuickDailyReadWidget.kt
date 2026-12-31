@@ -247,16 +247,12 @@ class QuickDailyReadWidget : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.btn_home, homePi)
 
             // Add button
-            val addIntent = Intent(ctx, NoteEditActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                putExtra("floating_source", FloatingNoteSource.WIDGET.name)
-                putExtra(NoteEditActivity.EXTRA_TARGET_RELATIVE_PATH, editorTarget.orEmpty())
-                putExtra(
-                    NoteEditActivity.EXTRA_DIALOG_TITLE,
-                    FloatingNoteTargetStore.titleFor(ctx, editorTarget),
-                )
-                putExtra(NoteEditActivity.EXTRA_REMEMBER_TARGET, false)
-            }
+            val addIntent = FloatingNoteLaunchActivity.intent(
+                context = ctx,
+                target = editorTarget,
+                title = FloatingNoteTargetStore.titleFor(ctx, editorTarget),
+                rememberTarget = false,
+            )
             val addPi = PendingIntent.getActivity(ctx, widgetId + 200, addIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             views.setOnClickPendingIntent(R.id.btn_add, addPi)

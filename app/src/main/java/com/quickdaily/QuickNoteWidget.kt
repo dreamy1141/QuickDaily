@@ -74,9 +74,7 @@ class QuickNoteWidget : AppWidgetProvider() {
         fun updateWidget(context: Context, appWidgetManager: AppWidgetManager, widgetId: Int) {
             val views = RemoteViews(context.packageName, R.layout.widget_quicknote)
 
-            val intent = Intent(context, NoteEditActivity::class.java).apply {
-                putExtra("floating_source", FloatingNoteSource.WIDGET.name)
-            }
+            val intent = FloatingNoteLaunchActivity.intent(context)
             val pendingIntent = PendingIntent.getActivity(
                 context, widgetId, intent,
                 PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE
